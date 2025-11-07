@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Blog Design</title>
+
+    <!-- Google Fonts for Professional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 
+        ========================================
+        PROFESSIONAL & VFX STYLESHEET
+        ========================================
+        */
+
+        /* --- CSS Variables for a Modern Theme --- */
+        :root {
+            --primary-color: #3498db;      /* A clean, modern blue */
+            --dark-color: #2c3e50;         /* A deep slate for text */
+            --light-color: #ffffff;        /* Pure white */
+            --grey-color: #95a5a6;         /* Soft grey for meta text */
+            --bg-color: #f7f9fb;           /* A very subtle off-white background */
+            --border-color: #ecf0f1;
+            --shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        /* --- Global Reset & Body Styling --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.8;
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+        }
+
+        /* --- General & Container --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* --- Page Load Animation --- */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Header & Navigation VFX --- */
+        .main-header {
+            background: var(--light-color);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .main-nav ul {
+            list-style: none;
+        }
+
+        .main-nav ul li {
+            display: inline-block;
+            margin-left: 35px;
+        }
+        
+        .main-nav a {
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        /* Underline VFX on hover */
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .main-nav a:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .main-nav a:hover {
+            color: var(--dark-color);
+        }
+
+
+        /* --- Main Content Layout --- */
+        .content-area {
+            padding-top: 50px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+        }
+
+        /* --- Blog Posts VFX --- */
+        .blog-post {
+            background: var(--light-color);
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden; /* Important for image zoom effect */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .post-image-container {
+            overflow: hidden; /* Clips the zooming image */
+        }
+        
+        .post-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease-out;
+        }
+
+        .blog-post:hover .post-image {
+            transform: scale(1.08); /* Image zoom VFX */
+        }
+        
+        .post-content {
+            padding: 35px;
+        }
+
+        .blog-post h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-post h2 a {
+            color: var(--dark-color);
+        }
+
+        .post-meta {
+            color: var(--grey-color);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .post-meta span {
+            margin-right: 15px;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .read-more-btn:hover {
+            background: #2980b9; /* Darker blue on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        /* --- Sidebar --- */
+        .sidebar {
+            position: sticky;
+            top: 130px; /* Header height + some space */
+        }
+
+        .sidebar-widget {
+            background: var(--light-color);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-widget h3 {
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-widget ul {
+            list-style: none;
+        }
+
+        .sidebar-widget ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .sidebar-widget ul li:last-child {
+            border-bottom: none;
+        }
+        
+        /* --- Footer --- */
+        .main-footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: var(--dark-color);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* --- Scroll Animation VFX --- */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .content-area {
+                grid-template-columns: 1fr; /* Stack columns on tablets and smaller */
+            }
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+             .blog-post h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">ModernBlog</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container content-area">
+
+        <!-- Blog Posts Section -->
+        <main>
+            <!-- Post 1 -->
+            <article class="blog-post reveal-on-scroll">
+                <div class="post-image-container">
+                    <img src="https://picsum.photos/id/1015/800/450" alt="Mountain lake" class="post-image">
+                </div>
+                <div class="post-content">
+                    <h2><a href="#">The Art of Minimalist Living</a></h2>
+                    <p class="post-meta"><span>By Jane Doe</span> <span>On October 27, 2023</span></p>
+                    <p>Discover how embracing minimalism can declutter not just your space, but also your mind. We explore actionable steps to simplify your life and find joy in less...</p>
+                    <a href="#" class="read-more-btn">Read Full Story</a>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="blog-post reveal-on-scroll">
+                <div class="post-image-container">
+                    <img src="https://picsum.photos/id/103/800/450" alt="Vintage camera" class="post-image">
+                </div>
+                <div class="post-content">
+                    <h2><a href="#">Mastering Photography: A Beginner's Guide</a></h2>
+                    <p class="post-meta"><span>By John Smith</span> <span>On October 25, 2023</span></p>
+                    <p>From understanding ISO and aperture to composing the perfect shot, this guide covers the fundamentals you need to start taking stunning photographs today...</p>
+                    <a href="#" class="read-more-btn">Read Full Story</a>
+                </div>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="blog-post reveal-on-scroll">
+                <div class="post-image-container">
+                    <img src="https://picsum.photos/id/1074/800/450" alt="Person on a mountain top" class="post-image">
+                </div>
+                <div class="post-content">
+                    <h2><a href="#">Why Solo Travel is the Ultimate Adventure</a></h2>
+                    <p class="post-meta"><span>By Emily White</span> <span>On October 23, 2023</span></p>
+                    <p>Traveling alone can be a transformative experience. We delve into the benefits, challenges, and top destinations for your first solo journey. It's time to step out of your comfort zone...</p>
+                    <a href="#" class="read-more-btn">Read Full Story</a>
+                </div>
+            </article>
+        </main>
+
+        <!-- Sidebar Section -->
+        <aside class="sidebar">
+            <div class="sidebar-widget reveal-on-scroll">
+                <h3>About Me</h3>
+                <p>I'm a designer and developer passionate about creating clean, beautiful web experiences. This blog is my canvas for sharing ideas.</p>
+            </div>
+            <div class="sidebar-widget reveal-on-scroll">
+                <h3>Popular Categories</h3>
+                <ul>
+                    <li><a href="#">Design</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Travel</a></li>
+                    <li><a href="#">Productivity</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-widget reveal-on-scroll">
+                <h3>Follow On Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>&copy; 2023 ModernBlog. All Rights Reserved. A Professional Template.</p>
+    </footer>
+
+    <!-- JavaScript for Scroll VFX - Placed at the end for faster page load -->
+    <script>
+        // This simple script detects when an element is in view and adds a 'visible' class
+        const scrollElements = document.querySelectorAll('.reveal-on-scroll');
+
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+            );
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add('visible');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.25)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+
+        // Add event listener for scroll
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+
+        // Trigger on initial load as well
+        handleScrollAnimation();
+    </script>
+
+</body>
+</html>
